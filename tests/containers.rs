@@ -80,7 +80,7 @@ async fn test_container_management() -> Result<()> {
                     .start_container(&container.id, None::<StartContainerOptions>)
                     .await
                 {
-                    Ok(()) => {
+                    Ok(_) => {
                         println!("Container started successfully");
                         start_success = true;
                     }

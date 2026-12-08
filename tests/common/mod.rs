@@ -74,7 +74,7 @@ impl DockerTestContext {
                             .stop_container(&id, None::<StopContainerOptions>)
                             .await;
                         match stop_result {
-                            Ok(()) => println!("Stopped container: {}", id),
+                            Ok(_) => println!("Stopped container: {}", id),
                             Err(e) => println!("Error stopping container {}: {}", id, e),
                         }
 
