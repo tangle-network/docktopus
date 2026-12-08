@@ -321,7 +321,7 @@ impl DockerBuilder {
         };
 
         // Pull the image if it doesn't exist
-        if self.client.inspect_image(&image).await.is_err() {
+        if self.client.inspect_image(&image, None::<bollard::query_parameters::InspectImageOptions>).await.is_err() {
             let create_opts = CreateImageOptionsBuilder::default()
                 .from_image(&image)
                 .platform(service.platform.as_deref().unwrap_or("linux/amd64"))
